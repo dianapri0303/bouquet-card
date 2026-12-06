@@ -1,0 +1,430 @@
+* {
+  box-sizing: border-box; 
+  margin: 0;
+  padding: 0; 
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --bg: #f8f5ec; 
+  --paper: #fffdf8; 
+  --ink: #2b2b2b; 
+  --muted: #7a7468;
+  --accent: #c2456b; 
+  --line: #e6dfd0; 
+}
+
+body {
+  min-height: 100vh; 
+  background: var(--bg); 
+  font-family: "Lora", serif; 
+  color: var(--ink); 
+  overflow-x: hidden; 
+}
+
+button {
+  font: inherit; 
+  cursor: pointer;
+}
+
+.builder {
+  max-width: 560px; 
+  margin: 0 auto; 
+  padding: 40px 16px 60px;
+}
+
+.logo {
+  font-family: "Caveat", cursive; 
+  font-size: 48px; 
+  color: var(--accent); 
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--muted);
+  text-align: center; 
+  margin-bottom: 24px; 
+}
+
+.progress {
+  display: flex;
+  gap: 6px; 
+  justify-content: center; 
+  margin-bottom: 20px; 
+}
+
+.progress span {
+  width: 34px; 
+  height: 5px; 
+  border-radius: 3px;
+  background: var(--line); 
+  transition: background 0.3s; 
+}
+
+.progress span.on {
+  background: var(--accent); 
+}
+
+.panel {
+  background: var(--paper);
+  border-radius: 14px; 
+  padding: 28px 24px; 
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); 
+}
+
+.step h2 {
+  font-family: "Caveat", cursive; 
+  font-size: 34px; 
+  margin-bottom: 16px; 
+}
+
+.field {
+  display: block; 
+  margin-bottom: 18px; 
+}
+
+.field span {
+  display: block; 
+  font-weight: 500; 
+  margin-bottom: 6px; 
+}
+
+.field small {
+  display: block; 
+  color: var(--muted); 
+  margin-top: 6px; 
+  font-size: 13px; 
+}
+
+input[type="text"],
+textarea {
+  width: 100%; 
+  padding: 12px 14px; 
+  border: 1.5px solid var(--line); 
+  border-radius: 10px; 
+  background: #fff;
+  font: inherit; 
+  font-size: 16px;
+  color: var(--ink);
+  resize: vertical;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none; 
+  border-color: var(--accent); 
+}
+
+.invalid {
+  border-color: #d64545 !important; 
+}
+
+.err {
+  color: #d64545; 
+  font-size: 14px; 
+  margin: -8px 0 12px; 
+}
+
+.palettes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 12px; 
+}
+
+.pal {
+  position: relative; 
+  border: 2px solid var(--line);
+  border-radius: 12px; 
+  padding: 8px 8px 10px; 
+  text-align: center; 
+  background: #fff; 
+  cursor: pointer; 
+}
+
+.pal input {
+  position: absolute; 
+  opacity: 0; 
+}
+
+.pal:has(input:checked) {
+  border-color: var(--accent); 
+}
+
+.pal svg {
+  width: 100%; 
+  height: auto; 
+  display: block; 
+}
+
+.pal b {
+  font-weight: 500; 
+  font-size: 14px;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between; 
+  margin-top: 24px; 
+}
+
+#nextBtn {
+  margin-left: auto; 
+}
+
+.btn {
+  border: none; 
+  border-radius: 999px; 
+  padding: 12px 22px; 
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+.btn:hover {
+  opacity: 0.9; 
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink); 
+  border: 1.5px solid var(--line); 
+}
+
+.done-text {
+  margin-bottom: 14px; 
+  line-height: 1.6; 
+}
+
+.actions {
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 10px; 
+  margin: 14px 0 22px; 
+}
+
+
+.intro {
+  position: fixed; 
+  inset: 0; 
+  display: flex; 
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; 
+  gap: 24px;
+  background: var(--bg); 
+  transition: opacity 0.6s ease; 
+  z-index: 10; 
+}
+
+.intro.fade {
+  opacity: 0; 
+  pointer-events: none;
+}
+
+.envelope {
+  width: 220px; 
+  height: 150px; 
+  position: relative; 
+  background: #f3d9c4; 
+  border: none; 
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12); 
+  animation: wiggle 2.2s ease-in-out infinite; 
+}
+
+.envelope::before {
+  content: ""; 
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 110px solid transparent; 
+  border-right: 110px solid transparent;
+  border-top: 85px solid #e9c3a5; 
+}
+
+.envelope .heart {
+  position: absolute; 
+  top: 62px; 
+  left: 50%; 
+  transform: translateX(-50%); 
+  font-size: 30px;
+}
+
+.intro p {
+  font-family: "Caveat", cursive; 
+  font-size: 32px;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.intro small {
+  opacity: 0.6; 
+  font-size: 14px;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); } 
+  25% { transform: rotate(-3deg); } 
+  75% { transform: rotate(3deg); } 
+}
+
+
+.scene {
+  display: flex; 
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 60px;
+}
+
+.title {
+  font-family: "Caveat", cursive; 
+  font-size: clamp(36px, 8vw, 56px); 
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  opacity: 0; 
+  animation: fadeUp 1s ease forwards;
+}
+
+.bouquet {
+  width: min(420px, 92vw); 
+  margin-top: 10px;
+  transform-origin: 50% 100%; 
+  animation: sway 6s ease-in-out 3s infinite; 
+}
+
+.stem {
+  fill: none; 
+  stroke: #3f7d4e; 
+  stroke-width: 4;
+  stroke-linecap: round; 
+}
+
+.animated .stem {
+  stroke-dasharray: 1; 
+  stroke-dashoffset: 1; 
+  animation: grow 1.2s ease forwards; 
+}
+
+.animated .leaf {
+  opacity: 0; 
+  transform-box: fill-box; 
+  transform-origin: bottom center; 
+  animation: leafIn 0.8s ease forwards;
+}
+
+.animated .bloom {
+  transform-box: fill-box; 
+  transform-origin: center;
+  transform: scale(0) rotate(-40deg); 
+  animation: bloom 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; 
+}
+
+.animated .ribbon {
+  opacity: 0; 
+  animation: fadeUp 0.8s ease 2.6s forwards;
+}
+
+.letter {
+  width: min(460px, 94vw); 
+  margin-top: -30px; 
+  background: var(--paper);
+  padding: 36px 30px 30px;
+  border-radius: 4px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  animation: letterIn 1s ease 3s forwards; 
+  position: relative;
+  z-index: 1;
+}
+
+.letter h2 {
+  font-family: "Caveat", cursive; 
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.letter p {
+  font-size: 16px;
+  line-height: 1.7; 
+  margin-bottom: 14px;
+  white-space: pre-line; 
+  overflow-wrap: anywhere; 
+}
+
+.letter .ps {
+  font-style: italic; 
+  font-size: 14.5px;
+  color: #6b6b6b;
+  border-top: 1px dashed #ddd;
+  padding-top: 14px;
+}
+
+.letter .sign {
+  font-family: "Caveat", cursive; 
+  font-size: 28px;
+  text-align: right; 
+}
+
+.make-own {
+  margin-top: 40px;
+  font-size: 14px;
+  color: var(--muted);
+  opacity: 0;
+  animation: fadeUp 1s ease 4.5s forwards;
+}
+
+.make-own a {
+  color: var(--accent);
+}
+
+.petal {
+  position: fixed; 
+  top: -30px; 
+  width: 12px;
+  height: 16px;
+  border-radius: 60% 0 60% 0; 
+  opacity: 0.8;
+  pointer-events: none;
+  animation: fall linear forwards; 
+  z-index: 5;
+}
+
+@keyframes grow {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes leafIn {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); } 
+}
+
+@keyframes bloom {
+  to { transform: scale(1) rotate(0); } 
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); } 
+  to { opacity: 1; transform: translateY(0); } 
+}
+
+@keyframes letterIn {
+  from { opacity: 0; transform: translateY(60px) rotate(-1.5deg); } 
+  to { opacity: 1; transform: translateY(0) rotate(-1.5deg); } 
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(1.5deg); } 
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--drift), 110vh) rotate(540deg); 
+    opacity: 0.2;
+  }
+}
