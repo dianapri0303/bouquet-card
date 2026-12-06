@@ -1,0 +1,121 @@
+<!DOCTYPE html> 
+<html lang="uk"> 
+<head>
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Букет-листівка 💐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== ЕКРАН 1: КОНСТРУКТОР (тут пишуть листівку) ===== -->
+  <section class="builder" id="builder"> 
+    <h1 class="logo">💐 Букет-листівка</h1> 
+    <p class="subtitle">Напиши листівку крок за кроком і надішли посилання</p>
+
+    <div class="progress" id="progress"></div> 
+
+    <form class="panel" id="form" novalidate autocomplete="off"> 
+
+      <!-- Крок 1 -->
+      <div class="step"> 
+        <h2>Кому листівка?</h2> 
+        <label class="field">
+          <span>Ім'я на конверті</span>
+          <input type="text" name="t" maxlength="40" placeholder="Катюші" /> 
+          <small>На конверті буде написано: «Для …»</small>
+        </label>
+        <p class="err" data-err="t" hidden>Напиши, кому листівка 🙂</p>
+        <label class="field">
+          <span>Звертання в листі</span>
+          <input type="text" name="g" maxlength="60" placeholder="Дорога Катюшо," /> 
+        </label>
+      </div>
+
+      <!-- Крок 2 -->
+      <div class="step">
+        <h2>Заголовок</h2>
+        <label class="field">
+          <span>Великий напис над букетом</span>
+          <input type="text" name="h" maxlength="60" placeholder="З днем народження! 🎂" /> 
+          <small>Якщо залишити порожнім, буде «З днем народження! 🎂»</small>
+        </label>
+      </div>
+
+      <!-- Крок 3 -->
+      <div class="step">
+        <h2>Текст листа</h2>
+        <label class="field">
+          <span>Твої слова</span>
+          <textarea name="b" rows="12" maxlength="4000" placeholder="Сьогодні хочу тобі сказати…"></textarea> 
+          <small>Порожній рядок між реченнями = новий абзац</small>
+        </label>
+        <p class="err" data-err="b" hidden>Лист поки порожній ✍️</p>
+      </div>
+
+      <!-- Крок 4 -->
+      <div class="step">
+        <h2>P.S. і підпис</h2>
+        <label class="field">
+          <span>P.S. (необов'язково)</span>
+          <textarea name="p" rows="3" maxlength="600"></textarea> 
+        </label>
+        <label class="field">
+          <span>Підпис</span>
+          <input type="text" name="s" maxlength="40" placeholder="Твоя Діана" /> 
+        </label>
+      </div>
+
+      <!-- Крок 5 -->
+      <div class="step">
+        <h2>Обери букет</h2>
+        <div class="palettes" id="palettes"></div> 
+      </div>
+
+      <!-- Крок 6 -->
+      <div class="step">
+        <h2>Листівка готова! 🎉</h2>
+        <p class="done-text">Надішли це посилання людині, яку вітаєш. Вона відкриє конверт і побачить букет з твоїм листом.</p>
+        <input type="text" id="link" readonly />
+        <div class="actions">
+          <button type="button" class="btn" id="copyBtn">Копіювати посилання</button>
+          <button type="button" class="btn ghost" id="previewBtn">Подивитися 👀</button>
+        </div>
+        <button type="button" class="btn ghost" id="newBtn">Створити ще одну листівку</button>
+      </div>
+
+      <div class="nav">
+        <button type="button" class="btn ghost" id="backBtn">Назад</button>
+        <button type="button" class="btn" id="nextBtn">Далі</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== ЕКРАН 2: КОНВЕРТ (бачить людина, яку вітають) ===== -->
+  <section class="intro" id="intro" hidden>
+    <button class="envelope" id="openBtn" aria-label="Відкрити листівку">
+      <span class="heart">💌</span>
+    </button>
+    <p id="envTo"></p>
+    <small>натисни на конверт</small>
+  </section>
+
+  <!-- ===== ЕКРАН 3: БУКЕТ І ЛИСТ ===== -->
+  <main class="scene" id="scene" hidden>
+    <h1 class="title" id="cTitle"></h1>
+    <svg class="bouquet animated" id="bouquet" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg"></svg>
+    <article class="letter">
+      <h2 id="cGreet"></h2>
+      <div id="cBody"></div>
+      <p class="ps" id="cPs"></p>
+      <p class="sign" id="cSign"></p> 
+    </article>
+    <p class="make-own">Хочеш таку саму? <a id="makeOwn" href="#">Створи свою листівку 💐</a></p> 
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
